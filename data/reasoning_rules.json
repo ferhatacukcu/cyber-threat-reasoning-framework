@@ -1,0 +1,37 @@
+{
+  "version": "1.0",
+  "rules": {
+    "Blind_SQLi": {
+      "requires": ["TIME_DELAY", "RESPONSE_DIFFERENCE"],
+      "bonus": 20,
+      "min_evidence": 2,
+      "context_required": ["executed", "confirmed"]
+    },
+    "DOM_XSS": {
+      "requires": ["innerHTML_SINK", "location_hash_SOURCE"],
+      "bonus": 15,
+      "min_evidence": 2,
+      "context_required": ["confirmed"]
+    },
+    "Log4j": {
+      "requires": ["LDAP_CONNECTION", "REMOTE_REQUEST"],
+      "bonus": 30,
+      "min_evidence": 2,
+      "context_required": ["confirmed", "executed"],
+      "needs_confirmation": true
+    },
+    "SSTI": {
+      "requires": ["EXPRESSION_EXECUTION", "CODE_OUTPUT"],
+      "bonus": 25,
+      "min_evidence": 2,
+      "context_required": ["confirmed"],
+      "needs_confirmation": true
+    },
+    "Command_Injection": {
+      "requires": ["COMMAND_OUTPUT", "UID_CHANGE"],
+      "bonus": 20,
+      "min_evidence": 1,
+      "context_required": ["confirmed", "executed"]
+    }
+  }
+}

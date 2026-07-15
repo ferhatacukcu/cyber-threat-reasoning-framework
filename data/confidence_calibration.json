@@ -1,0 +1,9 @@
+{
+  "levels": {
+    "high": {"threshold": 0.75, "weight": 0.9},
+    "medium": {"threshold": 0.5, "weight": 0.6},
+    "low": {"threshold": 0.0, "weight": 0.3}
+  },
+  "entropy_weight": 0.3,
+  "signal_weight": 0.7
+}

@@ -1,0 +1,21 @@
+{
+  "required": ["context", "input", "output_observation", "flow_trace", "reasoning_type"],
+  "properties": {
+    "context": {"type": "string", "minLength": 5},
+    "input": {"type": "string", "minLength": 1},
+    "output_observation": {"type": "string", "minLength": 3},
+    "fix_suggestion": {"type": "string"},
+    "signals": {"type": "array"},
+    "flow_trace": {"type": "array", "minItems": 2},
+    "reasoning_type": {"type": "string"},
+    "reasoning_source": {"type": "string"},
+    "confidence": {"type": "string"},
+    "hypothesis_tree": {"type": "object"},
+    "epistemic_state": {"type": "string"},
+    "epistemic_scores": {"type": "object"},
+    "source_type": {"type": "string"},
+    "source_file": {"type": "string"},
+    "hash": {"type": "string"},
+    "prev_hash": {"type": "string"}
+  }
+}

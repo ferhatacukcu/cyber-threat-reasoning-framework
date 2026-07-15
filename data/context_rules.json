@@ -1,0 +1,56 @@
+{
+  "version": "1.0",
+  "context_types": {
+    "documentation": {
+      "patterns": [
+        "(?i)(örnek|example|sample|eğitim|training|demo|docs|doküman|documentation|readme)",
+        "(?i)(gösteriliyor|shown|displayed|belirtilmiş|mentioned)",
+        "(?i)(öğretmek|teaching|learning|tutorial|guide|rehber)"
+      ],
+      "weight": 0.0,
+      "evidence_level": "documentation_example"
+    },
+    "attempt": {
+      "patterns": [
+        "(?i)(denendi|tried|attempt|test edildi|tested|gönderildi|sent|request)",
+        "(?i)(deneme|attempt|trial|payload|enjekte|inject)"
+      ],
+      "weight": 0.3,
+      "evidence_level": "attempted"
+    },
+    "failed": {
+      "patterns": [
+        "(?i)(başarısız|failed|error|hata|bad request|invalid|geçersiz)",
+        "(?i)(çalışmadı|did not work|no response|cevap vermedi|olmadı)"
+      ],
+      "weight": 0.1,
+      "evidence_level": "failed_attempt"
+    },
+    "success": {
+      "patterns": [
+        "(?i)(başarılı|success|ok|200|döndü|returned|çalıştı|worked|executed)",
+        "(?i)(veri alındı|data retrieved|credential|çıktı|output|döndü)"
+      ],
+      "weight": 0.8,
+      "evidence_level": "confirmed"
+    },
+    "confirmed": {
+      "patterns": [
+        "(?i)(doğrulandı|confirmed|verified|validated|kanıtlandı|proven)",
+        "(?i)(gerçek|actual|real|exploit|sömürü|başarılı exploit)"
+      ],
+      "weight": 1.0,
+      "evidence_level": "confirmed"
+    },
+    "runtime": {
+      "patterns": [
+        "(?i)(log|loglarda|kayıt|log kaydı|runtime|çalışma anı|çalıştı)",
+        "(?i)(response|cevap|yanıt|output|çıktı|execute|execution)"
+      ],
+      "weight": 0.7,
+      "evidence_level": "runtime_evidence"
+    }
+  },
+  "default_context": "attempt",
+  "default_weight": 0.3
+}

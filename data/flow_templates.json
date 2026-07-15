@@ -1,0 +1,9 @@
+{
+  "flow": ["input", "query_concat", "database", "error_message", "output"],
+  "render": ["input", "echo", "browser", "html_parse", "js_execution"],
+  "parser": ["input", "normalization", "parser", "variable_substitution", "failure"],
+  "state": ["input", "state_retrieval", "cache_lookup", "inconsistent_state", "output"],
+  "trust": ["input", "auth_check", "boundary_crossing", "unauthorized_access", "output"],
+  "auth": ["input", "authorization", "role_resolution", "improper_access", "output"],
+  "unknown": ["input", "unknown", "output"]
+}

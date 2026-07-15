@@ -1,0 +1,137 @@
+{
+  "temporary": {
+    "8ad8757baa8564dc": {
+      "result": {
+        "result": "ok"
+      },
+      "quality": 40,
+      "memory_type": "weak",
+      "access_count": 0,
+      "first_seen": "2026-06-14T22:56:06.062357",
+      "last_accessed": "2026-06-14T22:56:06.062361",
+      "text_preview": "test3",
+      "pattern": "test3"
+    }
+  },
+  "permanent": {
+    "5a105e8b9d40e132": {
+      "result": {
+        "result": "ok"
+      },
+      "quality": 90,
+      "memory_type": "strong",
+      "access_count": 0,
+      "first_seen": "2026-06-14T22:56:06.061502",
+      "last_accessed": "2026-06-14T22:56:06.061517",
+      "text_preview": "test1",
+      "pattern": "test1"
+    },
+    "ad0234829205b903": {
+      "result": {
+        "result": "ok"
+      },
+      "quality": 65,
+      "memory_type": "partial",
+      "access_count": 2,
+      "first_seen": "2026-06-14T22:56:06.062029",
+      "last_accessed": "2026-06-14T22:56:06.062906",
+      "text_preview": "test2",
+      "pattern": "test2"
+    },
+    "97f0619c51f4e4a7": {
+      "result": {
+        "context": "admin' OR '1'='1' -- SQL injection test",
+        "input": "admin' OR '1'='1' -- SQL injection test",
+        "signals": [
+          "SQ_QUOTE",
+          "SQ_LOGIC"
+        ],
+        "attack_class": "SQLi",
+        "graph": {
+          "nodes": [
+            {
+              "id": "SQ_QUOTE",
+              "type": "signal",
+              "category": "sqli",
+              "confidence": 0.85,
+              "weight": 0.85,
+              "description": "SQ_QUOTE sinyali tespit edildi",
+              "evidence": [
+                {
+                  "value": "'",
+                  "reason": "sq_quote",
+                  "confidence": 0.85
+                },
+                {
+                  "value": "'",
+                  "reason": "sq_quote",
+                  "confidence": 0.85
+                },
+                {
+                  "value": "'",
+                  "reason": "sq_quote",
+                  "confidence": 0.85
+                },
+                {
+                  "value": "'",
+                  "reason": "sq_quote",
+                  "confidence": 0.85
+                },
+                {
+                  "value": "'",
+                  "reason": "sq_quote",
+                  "confidence": 0.85
+                }
+              ]
+            },
+            {
+              "id": "SQ_LOGIC",
+              "type": "signal",
+              "category": "sqli",
+              "confidence": 0.95,
+              "weight": 0.95,
+              "description": "SQ_LOGIC sinyali tespit edildi",
+              "evidence": [
+                {
+                  "value": "OR '1'=",
+                  "reason": "sq_logic",
+                  "confidence": 0.95
+                },
+                {
+                  "value": "--",
+                  "reason": "sq_logic",
+                  "confidence": 0.95
+                }
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "source": "SQ_QUOTE",
+              "target": "SQ_LOGIC",
+              "type": "causes",
+              "reason": "quote_creates_logic",
+              "confidence": 0.85
+            }
+          ],
+          "total_nodes": 2,
+          "total_edges": 1
+        },
+        "source_type": "unknown",
+        "hash": "68e01ea2bfc069a19c58111c4413d9fa5bc1e23c007c128745f5cef8783cb6b4",
+        "prev_hash": null
+      },
+      "quality": 55,
+      "memory_type": "permanent",
+      "access_count": 0,
+      "first_seen": "2026-06-28T00:00:45.827562",
+      "last_accessed": "2026-06-28T00:00:45.828152",
+      "text_preview": "admin' OR '1'='1' -- SQL injection test",
+      "pattern": "admin' OR '1'='1' -- SQL injection test"
+    }
+  },
+  "stats": {
+    "learned_count": 3,
+    "last_learned": "2026-06-28T00:00:45.827585"
+  }
+}

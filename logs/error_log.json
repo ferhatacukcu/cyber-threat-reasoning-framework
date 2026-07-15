@@ -1,0 +1,42 @@
+[
+  {
+    "id": "6f62c6bc",
+    "signal_id": "XS_EVENT",
+    "text": "session_id=123456",
+    "expected": "STATE_ANOMALY",
+    "actual": "XS_EVENT",
+    "reason": "Session metninde XS_EVENT yanlış pozitif",
+    "timestamp": "2026-06-14T18:24:23.863790",
+    "status": "reviewed"
+  },
+  {
+    "id": "51cc72b0",
+    "signal_id": "XS_EVENT",
+    "text": "session_id=123456",
+    "expected": "STATE_ANOMALY",
+    "actual": "XS_EVENT",
+    "reason": "Session metninde XS_EVENT yanlış pozitif",
+    "timestamp": "2026-06-14T18:26:07.388754",
+    "status": "reviewed"
+  },
+  {
+    "id": "af20e878",
+    "signal_id": "process_error",
+    "text": "egitim_dokumani.txt",
+    "expected": "",
+    "actual": "",
+    "reason": "'Validator' object has no attribute 'validate_graph_structure'",
+    "timestamp": "2026-06-21T16:53:23.304297",
+    "status": "pending"
+  },
+  {
+    "id": "cb6b02a6",
+    "signal_id": "process_error",
+    "text": "test.txt",
+    "expected": "",
+    "actual": "",
+    "reason": "'source'",
+    "timestamp": "2026-06-27T23:43:01.151991",
+    "status": "pending"
+  }
+]

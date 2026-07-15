@@ -1,0 +1,105 @@
+{
+  "version": "2.0",
+  "attack_classes": {
+    "SQLi": {
+      "id": "attack.sql.injection",
+      "signals": ["SQ_QUOTE", "SQ_LOGIC"],
+      "mechanism": "parser_manipulation",
+      "sub_mechanisms": ["string_break", "logical_manipulation", "union_attack"],
+      "impact": "database_read",
+      "flow_template": ["input", "parser", "sql_engine", "db", "response"],
+      "category": "sqli",
+      "priority": 90
+    },
+    "Blind_SQLi": {
+      "id": "attack.sql.blind",
+      "signals": ["SQ_QUOTE", "SQ_LOGIC"],
+      "mechanism": "boolean_inference",
+      "sub_mechanisms": ["time_based", "boolean_based", "error_based"],
+      "impact": "database_read",
+      "flow_template": ["input", "parser", "sql_engine", "db", "delay", "response"],
+      "category": "sqli",
+      "priority": 88
+    },
+    "XSS": {
+      "id": "attack.xss",
+      "signals": ["XS_TAG", "XS_PROTO", "XS_EVENT"],
+      "mechanism": "render_injection",
+      "sub_mechanisms": ["tag_injection", "protocol_injection", "event_injection"],
+      "impact": "client_execution",
+      "flow_template": ["input", "html_encoder", "dom", "browser", "render"],
+      "category": "xss",
+      "priority": 85
+    },
+    "DOM_XSS": {
+      "id": "attack.xss.dom",
+      "signals": ["XS_TAG", "XS_PROTO"],
+      "mechanism": "dom_manipulation",
+      "sub_mechanisms": ["innerHTML_sink", "location_hash_source"],
+      "impact": "client_execution",
+      "flow_template": ["input", "dom_source", "dom_sink", "browser", "execution"],
+      "category": "xss",
+      "priority": 83
+    },
+    "SSRF": {
+      "id": "attack.ssrf",
+      "signals": ["INTERNAL_IP", "METADATA_ENDPOINT"],
+      "mechanism": "trust_boundary_violation",
+      "sub_mechanisms": ["internal_access", "metadata_access"],
+      "impact": "internal_network_access",
+      "flow_template": ["input", "url_parser", "http_client", "internal", "response"],
+      "category": "ssrf",
+      "priority": 75
+    },
+    "Path_Traversal": {
+      "id": "attack.path.traversal",
+      "signals": ["PT_DOTDOT"],
+      "mechanism": "path_normalization_failure",
+      "sub_mechanisms": ["dotdot_traversal", "file_include"],
+      "impact": "file_read",
+      "flow_template": ["input", "path_join", "file_system", "read", "output"],
+      "category": "path_traversal",
+      "priority": 80
+    },
+    "Command_Injection": {
+      "id": "attack.command.injection",
+      "signals": ["CI_PIPE"],
+      "mechanism": "shell_escape_failure",
+      "sub_mechanisms": ["pipe_execution", "semicolon_execution"],
+      "impact": "command_execution",
+      "flow_template": ["input", "shell_parser", "os", "command", "output"],
+      "category": "command_injection",
+      "priority": 95
+    },
+    "Log4j": {
+      "id": "attack.log4j",
+      "signals": ["JNDI_LOOKUP", "PARSER_DIVERGENCE"],
+      "mechanism": "jndi_injection",
+      "sub_mechanisms": ["ldap_lookup", "rmi_lookup"],
+      "impact": "remote_code_execution",
+      "flow_template": ["input", "logger", "jndi_lookup", "ldap", "rce"],
+      "category": "log4j",
+      "priority": 100
+    },
+    "Auth_Bypass": {
+      "id": "attack.auth.bypass",
+      "signals": ["TRUST_BOUNDARY"],
+      "mechanism": "auth_validation_failure",
+      "sub_mechanisms": ["jwt_manipulation", "role_escalation"],
+      "impact": "unauthorized_access",
+      "flow_template": ["input", "auth_check", "token_parser", "role", "access"],
+      "category": "auth_bypass",
+      "priority": 95
+    },
+    "SSTI": {
+      "id": "attack.ssti",
+      "signals": ["TEMPLATE_INJECTION"],
+      "mechanism": "template_engine_injection",
+      "sub_mechanisms": ["expression_injection", "code_execution"],
+      "impact": "remote_code_execution",
+      "flow_template": ["input", "template_parser", "engine", "execution", "output"],
+      "category": "ssti",
+      "priority": 85
+    }
+  }
+}

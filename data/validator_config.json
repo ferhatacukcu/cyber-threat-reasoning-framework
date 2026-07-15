@@ -1,0 +1,17 @@
+{
+  "forbidden_words": ["kesin", "garanti", "kesinlikle", "her zaman", "asla", "mutlaka"],
+  "min_hypotheses": 2,
+  "min_flow_trace_length": 2,
+  "epistemic_rules": {
+    "sufficient": {"min_signals": 3, "min_entropy": 0.7, "min_coverage": 0.7, "min_source_weight": 0.7},
+    "partial": {"min_signals": 2, "min_coverage": 0.5},
+    "ambiguous": {"conflict_threshold": 0.6}
+  },
+  "source_weights": {
+    "writeup": 1.0,
+    "report": 0.9,
+    "code": 0.8,
+    "forum": 0.6,
+    "log": 0.5
+  }
+}

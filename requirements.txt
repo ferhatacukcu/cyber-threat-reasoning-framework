@@ -1,0 +1,16 @@
+# Core
+requests>=2.31.0
+python-dotenv>=1.0.0
+
+# Data Processing
+jsonlines>=4.0.0
+
+# AI/ML
+ollama>=0.1.0
+
+# Testing
+pytest>=7.4.0
+coverage>=7.3.0
+
+# Documentation
+mkdocs>=1.5.0

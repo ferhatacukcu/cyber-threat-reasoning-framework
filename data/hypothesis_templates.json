@@ -1,0 +1,36 @@
+{
+  "parser": [
+    "{signal} sinyali, {context_part} nedeniyle parser katmaninda farkli yorumlanma olabilir.",
+    "Input, {signal} sebebiyle beklenenden farkli normalize edilmis olabilir.",
+    "Encoding veya escaping mekanizmasi {signal} sinyalini dogru islememistir."
+  ],
+  "flow": [
+    "Veri akisi sirasinda {signal} sinyali, {context_part} noktasinda sorguya eklenmis olabilir.",
+    "Validation asamasi atlanmis veya siralamasi bozulmus olabilir, {signal} buna isaret ediyor.",
+    "Sink (hedef) fonksiyonu, {signal} iceren girdiyi beklenmedik sekilde islemistir."
+  ],
+  "render": [
+    "Cikti donusumu sirasinda {signal} sinyali, HTML encoding mekanizmasini atlatmis olabilir.",
+    "Tarayici, {signal} iceren girdiyi javascript kodu olarak yorumlamis olabilir.",
+    "Render katmaninda context (baglam) degisimi yasanmis olabilir: {signal} sinyali farkli yorumlandi."
+  ],
+  "state": [
+    "Sistem durumu (state) {signal} sinyali nedeniyle beklenmedik sekilde degismis olabilir.",
+    "Cache veya session mekanizmasi {signal} ile ilgili veriyi yanlis saklamis olabilir.",
+    "Async islem siralamasi {signal} sinyalinin islenme sirasini bozmus olabilir."
+  ],
+  "trust": [
+    "Guven siniri (trust boundary) {signal} sinyali ile ihlal edilmis olabilir.",
+    "Kimlik dogrulama veya yetkilendirme mekanizmasi {signal} sinyalini atlamis olabilir.",
+    "Rol veya yetki kontrolu {signal} sebebiyle dogru uygulanmamis olabilir."
+  ],
+  "auth": [
+    "Yetkilendirme kontrolu {signal} sinyali tarafindan atlatilmis olabilir.",
+    "Token veya session yonetimi {signal} ile ilgili bir zafiyet iceriyor olabilir.",
+    "Rol yukseltme (privilege escalation) {signal} sinyali ile mumkun olabilir."
+  ],
+  "unknown": [
+    "Yeterli sinyal bulunamadi. Belirsiz davranis.",
+    "Daha fazla test gerekiyor. Mekanizma net degil."
+  ]
+}

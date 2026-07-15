@@ -1,0 +1,21 @@
+{
+  "causal_chain": {
+    "parser": ["ENCODING_DRIFT", "PARSER_DIVERGENCE"],
+    "flow": ["SQ_QUOTE", "SQ_LOGIC", "CI_PIPE", "PT_DOTDOT"],
+    "render": ["XS_TAG", "XS_EVENT", "XS_PROTO"],
+    "trust": ["TRUST_BOUNDARY", "AUTH_BYPASS"],
+    "state": ["STATE_ANOMALY", "CACHE_INCONSISTENCY", "SESSION_DRIFT"]
+  },
+  "attack_to_reasoning": {
+    "SQLi": "flow",
+    "Blind_SQLi": "flow",
+    "XSS": "render",
+    "DOM_XSS": "render",
+    "Path_Traversal": "flow",
+    "Command_Injection": "flow",
+    "Auth_Bypass": "auth",
+    "SSRF": "flow",
+    "Log4j": "parser",
+    "Deserialization": "parser"
+  }
+}

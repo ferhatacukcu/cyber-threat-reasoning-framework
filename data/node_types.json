@@ -1,0 +1,40 @@
+{
+  "version": "1.0",
+  "node_types": {
+    "signal": {
+      "description": "Ham regex sinyali",
+      "priority": 1,
+      "color": "#ff6b6b"
+    },
+    "evidence": {
+      "description": "Doğrulanmış kanıt",
+      "priority": 2,
+      "color": "#ffd93d"
+    },
+    "mechanism": {
+      "description": "Saldırı mekanizması",
+      "priority": 3,
+      "color": "#6bcb77"
+    },
+    "attack": {
+      "description": "Saldırı türü",
+      "priority": 4,
+      "color": "#4d96ff"
+    },
+    "exploit": {
+      "description": "Başarılı exploit",
+      "priority": 5,
+      "color": "#ff6bff"
+    },
+    "impact": {
+      "description": "Saldırı etkisi",
+      "priority": 6,
+      "color": "#ff4757"
+    },
+    "asset": {
+      "description": "Hedef varlık",
+      "priority": 3,
+      "color": "#2ed573"
+    }
+  }
+}

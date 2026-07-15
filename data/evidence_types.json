@@ -1,0 +1,30 @@
+{
+  "version": "1.0",
+  "evidence_categories": {
+    "payload": {
+      "description": "Ham payload / regex eşleşmesi",
+      "weight": 0.3,
+      "examples": ["SQ_QUOTE", "UNION_SELECT", "JNDI_LOOKUP"]
+    },
+    "signal": {
+      "description": "Davranışsal gösterge",
+      "weight": 0.5,
+      "examples": ["TIME_DELAY", "RESPONSE_CHANGE", "LENGTH_DIFFERENCE"]
+    },
+    "runtime": {
+      "description": "Gerçekleşmiş olay / yanıt",
+      "weight": 0.85,
+      "examples": ["COMMAND_OUTPUT", "CREDENTIAL_RETURNED", "ALERT_FIRED"]
+    },
+    "response": {
+      "description": "Sunucu yanıtı / HTTP kodu",
+      "weight": 0.7,
+      "examples": ["HTTP_200", "HTTP_403", "DATABASE_ERROR"]
+    },
+    "context": {
+      "description": "Bağlam bilgisi",
+      "weight": 0.4,
+      "examples": ["DOCUMENTATION", "README", "TUTORIAL"]
+    }
+  }
+}

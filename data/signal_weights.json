@@ -1,0 +1,12 @@
+{
+  "SQ_QUOTE": 0.85,
+  "SQ_LOGIC": 0.95,
+  "XS_TAG": 0.9,
+  "XS_EVENT": 0.6,
+  "XS_PROTO": 0.85,
+  "CI_PIPE": 0.9,
+  "PT_DOTDOT": 0.9,
+  "TRUST_BOUNDARY": 0.75,
+  "PARSER_DIVERGENCE": 0.8,
+  "STATE_ANOMALY": 0.7
+}

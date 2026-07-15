@@ -1,0 +1,20 @@
+{
+  "version": "2.1",
+  "signals": [
+    {"id": "SQ_QUOTE", "regex": "['\"]", "weight": 0.85, "mechanism_affinity": ["parser_manipulation"], "attack_affinity": ["SQLi", "Blind_SQLi"]},
+    {"id": "SQ_LOGIC", "regex": "(?i)(OR|AND)\\s+[0-9'\"']+=|--|#", "weight": 0.95, "mechanism_affinity": ["parser_manipulation", "boolean_inference"], "attack_affinity": ["SQLi", "Blind_SQLi"]},
+    {"id": "XS_TAG", "regex": "<(script|img|svg|iframe|body|div|span)[^>]*>", "weight": 0.9, "mechanism_affinity": ["render_injection"], "attack_affinity": ["XSS", "DOM_XSS"]},
+    {"id": "XS_EVENT", "regex": "on\\w+\\s*=", "weight": 0.95, "mechanism_affinity": ["render_injection", "event_injection"], "attack_affinity": ["XSS"]},
+    {"id": "XS_PROTO", "regex": "javascript:|data:text/html|vbscript:", "weight": 0.85, "mechanism_affinity": ["render_injection", "protocol_injection"], "attack_affinity": ["XSS", "DOM_XSS"]},
+    {"id": "CI_PIPE", "regex": "[;&|`]", "weight": 0.9, "mechanism_affinity": ["shell_escape_failure"], "attack_affinity": ["Command_Injection"]},
+    {"id": "PT_DOTDOT", "regex": "\\.\\./|\\.\\.\\\\", "weight": 0.9, "mechanism_affinity": ["path_normalization_failure"], "attack_affinity": ["Path_Traversal"]},
+    {"id": "TRUST_BOUNDARY", "regex": "(?i)(jwt|token.*role|admin.*bypass|privilege.*escalation|Bearer|eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9)", "weight": 0.85, "mechanism_affinity": ["auth_validation_failure"], "attack_affinity": ["Auth_Bypass"]},
+    {"id": "STATE_ANOMALY", "regex": "(?i)(session.*hijack|cache.*poison|state.*drift|async.*race)", "weight": 0.75, "mechanism_affinity": ["state_inconsistency"], "attack_affinity": ["State_Anomaly"]},
+    {"id": "PARSER_DIVERGENCE", "regex": "\\$\\w+|%[0-9a-fA-F]{2}|\\\\x[0-9a-fA-F]{2}|\\$\\{", "weight": 0.8, "mechanism_affinity": ["jndi_injection"], "attack_affinity": ["Log4j", "SSTI"]},
+    {"id": "JNDI_LOOKUP", "regex": "\\$\\{jndi:|ldap://|rmi://|dns://", "weight": 0.95, "mechanism_affinity": ["jndi_injection"], "attack_affinity": ["Log4j"]},
+    {"id": "INTERNAL_IP", "regex": "169\\.254\\.|192\\.168\\.|10\\.|172\\.(1[6-9]|2[0-9]|3[0-1])", "weight": 0.85, "mechanism_affinity": ["trust_boundary_violation"], "attack_affinity": ["SSRF"]},
+    {"id": "METADATA_ENDPOINT", "regex": "/latest/meta-data/|/instance/|/user-data/", "weight": 0.9, "mechanism_affinity": ["trust_boundary_violation", "metadata_access"], "attack_affinity": ["SSRF"]},
+    {"id": "TEMPLATE_INJECTION", "regex": "\\$\\{|\\$\\w+|\\{\\{.*\\}\\}|@\\w+\\.\\w+", "weight": 0.8, "mechanism_affinity": ["template_engine_injection"], "attack_affinity": ["SSTI"]},
+    {"id": "ENV_VAR", "regex": "\\$[A-Z_]+", "weight": 0.7, "mechanism_affinity": ["info_leak"], "attack_affinity": ["Info_Leak"]}
+  ]
+}

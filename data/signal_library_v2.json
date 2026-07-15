@@ -1,0 +1,124 @@
+{
+  "version": "2.0",
+  "signals": [
+    {
+      "id": "SQ_QUOTE",
+      "regex": "['\"]",
+      "weight": 0.85,
+      "severity": "high",
+      "stage": "initial",
+      "mechanism_affinity": ["parser_manipulation"],
+      "attack_affinity": ["SQLi", "Blind_SQLi"],
+      "context_sensitive": true,
+      "requires_confirmation": true
+    },
+    {
+      "id": "SQ_LOGIC",
+      "regex": "(?i)(OR|AND)\\s+[0-9'\"']+=|--|#",
+      "weight": 0.95,
+      "severity": "high",
+      "stage": "execution",
+      "mechanism_affinity": ["parser_manipulation", "boolean_inference"],
+      "attack_affinity": ["SQLi", "Blind_SQLi"],
+      "context_sensitive": true,
+      "requires_confirmation": true
+    },
+    {
+      "id": "XS_TAG",
+      "regex": "<(script|img|svg|iframe|body|div|span)[^>]*>",
+      "weight": 0.9,
+      "severity": "medium",
+      "stage": "execution",
+      "mechanism_affinity": ["render_injection"],
+      "attack_affinity": ["XSS", "DOM_XSS"],
+      "context_sensitive": true
+    },
+    {
+      "id": "XS_PROTO",
+      "regex": "javascript:|data:text/html|vbscript:",
+      "weight": 0.85,
+      "severity": "high",
+      "stage": "execution",
+      "mechanism_affinity": ["render_injection", "protocol_injection"],
+      "attack_affinity": ["XSS", "DOM_XSS"],
+      "context_sensitive": true
+    },
+    {
+      "id": "CI_PIPE",
+      "regex": "[;&|`]",
+      "weight": 0.9,
+      "severity": "critical",
+      "stage": "execution",
+      "mechanism_affinity": ["shell_escape_failure"],
+      "attack_affinity": ["Command_Injection"],
+      "context_sensitive": true,
+      "requires_confirmation": true
+    },
+    {
+      "id": "PT_DOTDOT",
+      "regex": "\\.\\./|\\.\\.\\\\",
+      "weight": 0.9,
+      "severity": "high",
+      "stage": "initial",
+      "mechanism_affinity": ["path_normalization_failure"],
+      "attack_affinity": ["Path_Traversal"],
+      "context_sensitive": true
+    },
+    {
+      "id": "TRUST_BOUNDARY",
+      "regex": "(?i)(jwt|token.*role|admin.*bypass|privilege.*escalation|Bearer|eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9)",
+      "weight": 0.85,
+      "severity": "critical",
+      "stage": "privilege_escalation",
+      "mechanism_affinity": ["auth_validation_failure"],
+      "attack_affinity": ["Auth_Bypass"],
+      "context_sensitive": true,
+      "requires_confirmation": true
+    },
+    {
+      "id": "JNDI_LOOKUP",
+      "regex": "\\$\\{jndi:|ldap://|rmi://|dns://",
+      "weight": 0.95,
+      "severity": "critical",
+      "stage": "initial",
+      "mechanism_affinity": ["jndi_injection"],
+      "attack_affinity": ["Log4j"],
+      "context_sensitive": true,
+      "requires_confirmation": true,
+      "needs_evidence": ["LDAP_CONNECTION", "REMOTE_REQUEST"]
+    },
+    {
+      "id": "INTERNAL_IP",
+      "regex": "169\\.254\\.|192\\.168\\.|10\\.|172\\.(1[6-9]|2[0-9]|3[0-1])",
+      "weight": 0.85,
+      "severity": "medium",
+      "stage": "recon",
+      "mechanism_affinity": ["trust_boundary_violation"],
+      "attack_affinity": ["SSRF"],
+      "context_sensitive": true
+    },
+    {
+      "id": "METADATA_ENDPOINT",
+      "regex": "/latest/meta-data/|/instance/|/user-data/",
+      "weight": 0.9,
+      "severity": "high",
+      "stage": "recon",
+      "mechanism_affinity": ["trust_boundary_violation", "metadata_access"],
+      "attack_affinity": ["SSRF"],
+      "context_sensitive": true,
+      "requires_confirmation": true
+    },
+    {
+      "id": "TEMPLATE_INJECTION",
+      "regex": "\\$\\{|\\$\\w+|\\{\\{.*\\}\\}|@\\w+\\.\\w+",
+      "weight": 0.8,
+      "severity": "high",
+      "stage": "initial",
+      "mechanism_affinity": ["template_engine_injection"],
+      "attack_affinity": ["SSTI"],
+      "context_sensitive": true,
+      "requires_confirmation": true,
+      "needs_evidence": ["EXPRESSION_EXECUTION", "CODE_OUTPUT"]
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "version": "8.0",
+  "evidence_types": {
+    "runtime": {
+      "RESPONSE_DELAY_OBSERVED": {"weight": 0.95, "source": "runtime"},
+      "COMMAND_OUTPUT_RECEIVED": {"weight": 1.0, "source": "runtime"},
+      "CREDENTIAL_OBTAINED": {"weight": 0.98, "source": "runtime"},
+      "DIRECTORY_READ_SUCCESS": {"weight": 0.92, "source": "runtime"},
+      "TOKEN_ACCEPTED": {"weight": 0.95, "source": "runtime"},
+      "SCRIPT_EXECUTED": {"weight": 1.0, "source": "runtime"},
+      "LDAP_CALLBACK_RECEIVED": {"weight": 0.92, "source": "runtime"},
+      "ROLE_CHANGED": {"weight": 0.9, "source": "runtime"},
+      "ALERT_FIRED": {"weight": 0.95, "source": "runtime"},
+      "POPUP_OPENED": {"weight": 0.93, "source": "runtime"},
+      "ONERROR_FIRED": {"weight": 0.9, "source": "runtime"},
+      "DATABASE_ERROR_RETURNED": {"weight": 0.88, "source": "runtime"},
+      "METADATA_ACCESS_SUCCESS": {"weight": 0.9, "source": "runtime"},
+      "IAM_CREDENTIAL_RETURNED": {"weight": 0.98, "source": "runtime"}
+    },
+    "signal": {
+      "SLEEP_FUNCTION": {"weight": 0.45, "source": "payload"},
+      "UNION_SELECT": {"weight": 0.4, "source": "payload"},
+      "SQ_QUOTE": {"weight": 0.35, "source": "payload"},
+      "SQ_LOGIC": {"weight": 0.4, "source": "payload"},
+      "XS_TAG": {"weight": 0.3, "source": "payload"},
+      "XS_PROTO": {"weight": 0.35, "source": "payload"},
+      "CI_PIPE": {"weight": 0.4, "source": "payload"},
+      "JNDI_LOOKUP": {"weight": 0.45, "source": "payload"},
+      "INTERNAL_IP": {"weight": 0.35, "source": "payload"},
+      "METADATA_ENDPOINT": {"weight": 0.4, "source": "payload"},
+      "PT_DOTDOT": {"weight": 0.4, "source": "payload"},
+      "TRUST_BOUNDARY": {"weight": 0.35, "source": "payload"}
+    },
+    "negative": {
+      "ENCODED_RESPONSE": {"weight": -0.7, "source": "runtime", "type": "negative"},
+      "ESCAPED_RESPONSE": {"weight": -0.6, "source": "runtime", "type": "negative"},
+      "HTTP_403": {"weight": -0.8, "source": "runtime", "type": "negative"},
+      "HTTP_404": {"weight": -0.5, "source": "runtime", "type": "negative"},
+      "SANITIZED_OUTPUT": {"weight": -0.8, "source": "runtime", "type": "negative"},
+      "WAF_BLOCKED": {"weight": -0.7, "source": "runtime", "type": "negative"},
+      "NO_EXECUTION": {"weight": -0.6, "source": "runtime", "type": "negative"},
+      "DOCUMENTATION_ONLY": {"weight": -0.9, "source": "context", "type": "negative"},
+      "README_EXAMPLE": {"weight": -0.8, "source": "context", "type": "negative"},
+      "TUTORIAL_SAMPLE": {"weight": -0.7, "source": "context", "type": "negative"}
+    }
+  },
+  "thresholds": {
+    "supported": 0.75,
+    "moderate": 0.5,
+    "weak": 0.3
+  },
+  "attack_classes": {
+    "SQLi": {
+      "id": "SQLi",
+      "type": "parent",
+      "signals": ["SQ_QUOTE", "SQ_LOGIC"],
+      "mechanism": "parser_manipulation",
+      "runtime_evidence": ["DATABASE_ERROR_RETURNED", "RESPONSE_DELAY_OBSERVED"],
+      "signal_evidence": ["SQ_QUOTE", "SQ_LOGIC", "UNION_SELECT"],
+      "negative_evidence": ["ENCODED_RESPONSE", "SANITIZED_OUTPUT", "DOCUMENTATION_ONLY"],
+      "subtypes": ["Blind_SQLi", "Union_SQLi"],
+      "impact": ["database_read"],
+      "priority": 90
+    },
+    "Blind_SQLi": {
+      "id": "Blind_SQLi",
+      "type": "subtype",
+      "parent": "SQLi",
+      "signals": ["SQ_QUOTE", "SQ_LOGIC"],
+      "mechanism": "timing_side_channel",
+      "runtime_evidence": ["RESPONSE_DELAY_OBSERVED"],
+      "signal_evidence": ["SLEEP_FUNCTION"],
+      "negative_evidence": ["NO_EXECUTION", "ENCODED_RESPONSE"],
+      "impact": ["information_disclosure"],
+      "priority": 88
+    },
+    "XSS": {
+      "id": "XSS",
+      "type": "parent",
+      "signals": ["XS_TAG", "XS_PROTO"],
+      "mechanism": "render_injection",
+      "runtime_evidence": ["ALERT_FIRED", "POPUP_OPENED", "ONERROR_FIRED"],
+      "signal_evidence": ["XS_TAG", "XS_PROTO"],
+      "negative_evidence": ["ENCODED_RESPONSE", "ESCAPED_RESPONSE", "SANITIZED_OUTPUT"],
+      "subtypes": ["DOM_XSS", "Reflected_XSS"],
+      "impact": ["client_execution"],
+      "priority": 85
+    },
+    "DOM_XSS": {
+      "id": "DOM_XSS",
+      "type": "subtype",
+      "parent": "XSS",
+      "signals": ["XS_TAG"],
+      "mechanism": "dom_manipulation",
+      "runtime_evidence": ["ALERT_FIRED", "ONERROR_FIRED"],
+      "signal_evidence": ["XS_TAG"],
+      "negative_evidence": ["ENCODED_RESPONSE", "ESCAPED_RESPONSE"],
+      "impact": ["client_execution"],
+      "priority": 83
+    },
+    "SSRF": {
+      "id": "SSRF",
+      "type": "parent",
+      "signals": ["INTERNAL_IP", "METADATA_ENDPOINT"],
+      "mechanism": "internal_network_access",
+      "runtime_evidence": ["METADATA_ACCESS_SUCCESS", "IAM_CREDENTIAL_RETURNED"],
+      "signal_evidence": ["INTERNAL_IP", "METADATA_ENDPOINT"],
+      "negative_evidence": ["HTTP_403", "HTTP_404", "WAF_BLOCKED"],
+      "impact": ["cloud_metadata_access"],
+      "priority": 75
+    },
+    "Command_Injection": {
+      "id": "Command_Injection",
+      "type": "parent",
+      "signals": ["CI_PIPE"],
+      "mechanism": "shell_metacharacter_interpretation",
+      "runtime_evidence": ["COMMAND_OUTPUT_RECEIVED"],
+      "signal_evidence": ["CI_PIPE"],
+      "negative_evidence": ["NO_EXECUTION", "WAF_BLOCKED"],
+      "impact": ["command_execution"],
+      "priority": 95
+    },
+    "Path_Traversal": {
+      "id": "Path_Traversal",
+      "type": "parent",
+      "signals": ["PT_DOTDOT"],
+      "mechanism": "path_normalization_failure",
+      "runtime_evidence": ["DIRECTORY_READ_SUCCESS"],
+      "signal_evidence": ["PT_DOTDOT"],
+      "negative_evidence": ["HTTP_403", "HTTP_404"],
+      "impact": ["file_read"],
+      "priority": 80
+    },
+    "Auth_Bypass": {
+      "id": "Auth_Bypass",
+      "type": "parent",
+      "signals": ["TRUST_BOUNDARY"],
+      "mechanism": "auth_validation_failure",
+      "runtime_evidence": ["TOKEN_ACCEPTED", "ROLE_CHANGED"],
+      "signal_evidence": ["TRUST_BOUNDARY"],
+      "negative_evidence": ["HTTP_403", "WAF_BLOCKED"],
+      "impact": ["authentication_bypass"],
+      "priority": 95
+    },
+    "Log4j": {
+      "id": "Log4j",
+      "type": "parent",
+      "signals": ["JNDI_LOOKUP"],
+      "mechanism": "jndi_injection",
+      "runtime_evidence": ["LDAP_CALLBACK_RECEIVED"],
+      "signal_evidence": ["JNDI_LOOKUP"],
+      "negative_evidence": ["NO_EXECUTION", "WAF_BLOCKED"],
+      "impact": ["remote_code_execution"],
+      "priority": 100
+    }
+  }
+}

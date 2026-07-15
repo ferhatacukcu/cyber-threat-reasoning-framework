@@ -1,0 +1,14 @@
+{
+  "patterns": [
+    {"pattern": "admin' OR|' OR '1'|1=1|union select|sleep\\(|waitfor|select.*from|insert into|update.*set|delete from|drop table", "attack": "SQLi", "reasoning": "flow"},
+    {"pattern": "xss|cross_site_scripting|<script|alert\\(|onerror|onload|javascript:|<img|<svg|<iframe|onmouseover", "attack": "XSS", "reasoning": "render"},
+    {"pattern": "path_traversal|lfi|directory_traversal|\\.\\./|\\.\\.\\\\|etc/passwd|boot.ini|windows/system32", "attack": "Path_Traversal", "reasoning": "flow"},
+    {"pattern": "command|cmd|shell|; |\\| |&&|whoami|id;|uname|cat |ping.*;|curl.*\\|", "attack": "Command_Injection", "reasoning": "flow"},
+    {"pattern": "jwt|token|auth_bypass|privilege_escalation|role.*admin|eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9", "attack": "Auth_Bypass", "reasoning": "auth"},
+    {"pattern": "ssrf|server_side|169.254.169.254|metadata|localhost|127.0.0.1.*fetch", "attack": "SSRF", "reasoning": "flow"},
+    {"pattern": "log4j|jndi|ldap://|rmi://|dns://", "attack": "Log4j", "reasoning": "parser"},
+    {"pattern": "deserialization|readObject|gadget|ysoserial", "attack": "Deserialization", "reasoning": "parser"},
+    {"pattern": "blind|boolean|time_based|and sleep|if.*sleep|case when", "attack": "Blind_SQLi", "reasoning": "flow"},
+    {"pattern": "dom|document\\.|window\\.|location\\.|innerHTML|outerHTML", "attack": "DOM_XSS", "reasoning": "render"}
+  ]
+}

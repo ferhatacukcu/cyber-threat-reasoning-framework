@@ -1,0 +1,158 @@
+{
+  "version": "2.0",
+  "signals": {
+    "SQ_QUOTE": {
+      "causes": ["PARSER_DIVERGENCE"],
+      "depends_on": [],
+      "conflicts_with": [],
+      "strength": 0.85,
+      "mechanism": "flow",
+      "weight": 0.85,
+      "description": "SQL sorgusunda string sonlandırma"
+    },
+    "SQ_LOGIC": {
+      "causes": ["PARSER_DIVERGENCE", "SQ_QUOTE"],
+      "depends_on": ["SQ_QUOTE"],
+      "conflicts_with": [],
+      "strength": 0.95,
+      "mechanism": "flow",
+      "weight": 0.95,
+      "description": "SQL mantıksal operatörler"
+    },
+    "XS_TAG": {
+      "causes": ["RENDER_CONTEXT_SHIFT"],
+      "depends_on": [],
+      "conflicts_with": [],
+      "strength": 0.9,
+      "mechanism": "render",
+      "weight": 0.9,
+      "description": "HTML etiketi (XSS için)"
+    },
+    "XS_EVENT": {
+      "causes": ["RENDER_CONTEXT_SHIFT", "XS_TAG"],
+      "depends_on": ["XS_TAG"],
+      "conflicts_with": ["STATE_ANOMALY"],
+      "strength": 0.95,
+      "mechanism": "render",
+      "weight": 0.95,
+      "description": "HTML event handler"
+    },
+    "CI_PIPE": {
+      "causes": ["FLOW_DISRUPTION"],
+      "depends_on": [],
+      "conflicts_with": [],
+      "strength": 0.9,
+      "mechanism": "flow",
+      "weight": 0.9,
+      "description": "Komut zincirleme"
+    },
+    "PT_DOTDOT": {
+      "causes": ["PATH_NORMALIZATION_FAILURE"],
+      "depends_on": [],
+      "conflicts_with": [],
+      "strength": 0.9,
+      "mechanism": "flow",
+      "weight": 0.9,
+      "description": "Path traversal"
+    },
+    "TRUST_BOUNDARY": {
+      "causes": ["AUTH_BYPASS"],
+      "depends_on": [],
+      "conflicts_with": [],
+      "strength": 0.75,
+      "mechanism": "trust",
+      "weight": 0.75,
+      "description": "Güven sınırı ihlali"
+    },
+    "STATE_ANOMALY": {
+      "causes": ["CACHE_INCONSISTENCY", "SESSION_DRIFT"],
+      "depends_on": [],
+      "conflicts_with": ["XS_EVENT"],
+      "strength": 0.7,
+      "mechanism": "state",
+      "weight": 0.7,
+      "description": "Durum anomalisi"
+    },
+    "PARSER_DIVERGENCE": {
+      "causes": ["ENCODING_DRIFT"],
+      "depends_on": [],
+      "conflicts_with": [],
+      "strength": 0.8,
+      "mechanism": "parser",
+      "weight": 0.8,
+      "description": "Parser farklılığı"
+    },
+    "RENDER_CONTEXT_SHIFT": {
+      "causes": ["ESCAPING_FAILURE"],
+      "depends_on": [],
+      "conflicts_with": [],
+      "strength": 0.85,
+      "mechanism": "render",
+      "weight": 0.85,
+      "description": "Render bağlam değişimi"
+    },
+    "FLOW_DISRUPTION": {
+      "causes": ["VALIDATION_MISSING"],
+      "depends_on": [],
+      "conflicts_with": [],
+      "strength": 0.85,
+      "mechanism": "flow",
+      "weight": 0.85,
+      "description": "Veri akışı bozulması"
+    },
+    "PATH_NORMALIZATION_FAILURE": {
+      "causes": ["INPUT_SANITIZATION_MISSING"],
+      "depends_on": [],
+      "conflicts_with": [],
+      "strength": 0.9,
+      "mechanism": "flow",
+      "weight": 0.9,
+      "description": "Path normalizasyon hatası"
+    },
+    "AUTH_BYPASS": {
+      "causes": ["TOKEN_VALIDATION_MISSING"],
+      "depends_on": [],
+      "conflicts_with": [],
+      "strength": 0.8,
+      "mechanism": "trust",
+      "weight": 0.8,
+      "description": "Kimlik doğrulama atlatma"
+    },
+    "CACHE_INCONSISTENCY": {
+      "causes": ["STATE_MANAGEMENT_FAILURE"],
+      "depends_on": [],
+      "conflicts_with": [],
+      "strength": 0.7,
+      "mechanism": "state",
+      "weight": 0.7,
+      "description": "Cache tutarsızlığı"
+    },
+    "SESSION_DRIFT": {
+      "causes": ["ASYNC_MISMATCH"],
+      "depends_on": [],
+      "conflicts_with": [],
+      "strength": 0.7,
+      "mechanism": "state",
+      "weight": 0.7,
+      "description": "Oturum kayması"
+    },
+    "ENCODING_DRIFT": {
+      "causes": ["CHARACTER_ENCODING_MISMATCH"],
+      "depends_on": [],
+      "conflicts_with": [],
+      "strength": 0.75,
+      "mechanism": "parser",
+      "weight": 0.75,
+      "description": "Encoding kayması"
+    },
+    "XS_PROTO": {
+      "causes": ["RENDER_CONTEXT_SHIFT"],
+      "depends_on": [],
+      "conflicts_with": [],
+      "strength": 0.85,
+      "mechanism": "render",
+      "weight": 0.85,
+      "description": "JavaScript protokolu (XSS)"
+    }
+  }
+}

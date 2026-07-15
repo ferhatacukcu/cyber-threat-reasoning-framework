@@ -1,0 +1,78 @@
+{
+  "version": "3.0",
+  "attack_classes": {
+    "SQLi": {
+      "id": "attack.sql.injection",
+      "primary": true,
+      "subtypes": ["Blind_SQLi", "Union_SQLi", "Boolean_SQLi", "Error_SQLi"],
+      "required_signals": ["SQ_QUOTE", "SQ_LOGIC"],
+      "mechanism": "parser_manipulation",
+      "impact": "database_read",
+      "priority": 90,
+      "flow_template": ["input", "parser", "sql_engine", "db", "response"]
+    },
+    "Blind_SQLi": {
+      "id": "attack.sql.blind",
+      "parent": "SQLi",
+      "primary": false,
+      "required_signals": ["SQ_QUOTE", "SQ_LOGIC"],
+      "evidence_required": ["TIME_DELAY", "RESPONSE_DIFFERENCE"],
+      "mechanism": "boolean_inference",
+      "impact": "database_read",
+      "priority": 88,
+      "flow_template": ["input", "parser", "sql_engine", "db", "delay", "response"]
+    },
+    "XSS": {
+      "id": "attack.xss",
+      "primary": true,
+      "subtypes": ["DOM_XSS", "Reflected_XSS", "Stored_XSS"],
+      "required_signals": ["XS_TAG", "XS_PROTO"],
+      "mechanism": "render_injection",
+      "impact": "client_execution",
+      "priority": 85,
+      "flow_template": ["input", "html_encoder", "dom", "browser", "render"]
+    },
+    "DOM_XSS": {
+      "id": "attack.xss.dom",
+      "parent": "XSS",
+      "primary": false,
+      "required_signals": ["XS_TAG"],
+      "evidence_required": ["innerHTML_SINK", "location_hash_SOURCE"],
+      "mechanism": "dom_manipulation",
+      "impact": "client_execution",
+      "priority": 83,
+      "flow_template": ["input", "dom_source", "dom_sink", "browser", "execution"]
+    },
+    "SSRF": {
+      "id": "attack.ssrf",
+      "primary": true,
+      "required_signals": ["INTERNAL_IP", "METADATA_ENDPOINT"],
+      "mechanism": "trust_boundary_violation",
+      "impact": "internal_network_access",
+      "priority": 75,
+      "flow_template": ["input", "url_parser", "http_client", "internal", "response"]
+    },
+    "Log4j": {
+      "id": "attack.log4j",
+      "primary": true,
+      "required_signals": ["JNDI_LOOKUP"],
+      "evidence_required": ["LDAP_CONNECTION", "REMOTE_REQUEST"],
+      "mechanism": "jndi_injection",
+      "impact": "remote_code_execution",
+      "priority": 100,
+      "needs_confirmation": true,
+      "flow_template": ["input", "logger", "jndi_lookup", "ldap", "rce"]
+    },
+    "SSTI": {
+      "id": "attack.ssti",
+      "primary": true,
+      "required_signals": ["TEMPLATE_INJECTION"],
+      "evidence_required": ["EXPRESSION_EXECUTION", "CODE_OUTPUT"],
+      "mechanism": "template_engine_injection",
+      "impact": "remote_code_execution",
+      "priority": 85,
+      "needs_confirmation": true,
+      "flow_template": ["input", "template_parser", "engine", "execution", "output"]
+    }
+  }
+}

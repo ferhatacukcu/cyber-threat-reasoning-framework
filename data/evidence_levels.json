@@ -1,0 +1,41 @@
+{
+  "version": "1.0",
+  "levels": {
+    "documentation_example": {
+      "description": "Sadece dokümantasyon/örnek",
+      "score": 0,
+      "is_fp": true,
+      "action": "skip"
+    },
+    "attempted": {
+      "description": "Payload denendi",
+      "score": 30,
+      "is_fp": false,
+      "action": "keep"
+    },
+    "failed_attempt": {
+      "description": "Denendi ama başarısız",
+      "score": 10,
+      "is_fp": false,
+      "action": "keep_low"
+    },
+    "confirmed": {
+      "description": "Başarıyla exploit edildi",
+      "score": 100,
+      "is_fp": false,
+      "action": "keep_high"
+    },
+    "runtime_evidence": {
+      "description": "Runtime'da kanıtlandı",
+      "score": 70,
+      "is_fp": false,
+      "action": "keep"
+    },
+    "indicator": {
+      "description": "Gösterge ama kanıtlanmadı",
+      "score": 50,
+      "is_fp": false,
+      "action": "keep_medium"
+    }
+  }
+}
